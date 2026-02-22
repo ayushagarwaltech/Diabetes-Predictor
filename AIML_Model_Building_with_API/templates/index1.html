@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+	* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+	}
+
+/* Background */
+	body {
+    background-image: url("static/wallpaper.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+	}
+
+/* Dark overlay */
+	.overlay {
+    background: rgba(0, 0, 0, 0.65);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+	}
+
+/* Form Wrapper (No White Card) */
+	.form-wrapper {
+    width: 450px;
+    text-align: center;
+	}
+
+/* Big Title */
+	.main-title {
+    color: white;
+    font-size: 34px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+	}
+
+/* Vertical Form */
+	.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+	}
+
+/* Neon Input Fields */
+	.form-container input {
+    padding: 14px;
+    border-radius: 30px;
+    border: 2px solid #7CFC00;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+	}
+
+/* Glowing Effect */
+	.form-container input:focus {
+    box-shadow: 0 0 15px #7CFC00;
+    border-color: #7CFC00;
+	}
+
+/* Predict Button */
+	button {
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(to right, #4e73df, #1cc88a);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+	}
+	
+	button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #1cc88a;
+	}
+
+/* Result */
+	.result-box {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 20px;
+    color: white;
+    font-size: 18px;
+	}
+
+	.result-box.green {
+    background: rgba(40, 167, 69, 0.9);
+	}
+
+	.result-box.red {
+    background: rgba(220, 53, 69, 0.9);
+	}
+</style>
+</head>
+<body>
+
+<div class="overlay">
+
+    <div class="form-wrapper">
+
+        <h1 class="main-title">DIABETES PREDICTOR</h1>
+
+        <form action="/predict" method="post" class="form-container">
+
+            <input type="number" name="Pregnancies" placeholder="Pregnancies" required>
+            <input type="number" name="Glucose" placeholder="Glucose Level" required>
+            <input type="number" name="BloodPressure" placeholder="Blood Pressure" required>
+            <input type="number" name="SkinThickness" placeholder="Skin Thickness" required>
+            <input type="number" name="Insulin" placeholder="Insulin" required>
+            <input type="number" name="BMI" placeholder="BMI" required>
+            <input type="number" name="DiabetesPedigreeFunction" placeholder="Diabetes Pedigree Function" required>
+            <input type="number" name="Age" placeholder="Age" required>
+
+            <button type="submit">Predict</button>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-box {{ color }}">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
